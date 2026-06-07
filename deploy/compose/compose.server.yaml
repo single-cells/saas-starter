@@ -1,0 +1,8 @@
+services:
+  api:
+    build: null
+  worker:
+    build: null
+  web:
+    build: null
+

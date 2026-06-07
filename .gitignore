@@ -1,0 +1,14 @@
+node_modules/
+.next/
+dist/
+coverage/
+.env
+.env.*
+!.env.example
+*.tar
+*.tar.gz
+*.sha256
+tmp/
+apps/api/tmp/
+.runtime/
+.DS_Store

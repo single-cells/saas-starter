@@ -1,0 +1,14 @@
+{
+  "name": "saas-starter",
+  "private": true,
+  "packageManager": "pnpm@11.5.2",
+  "scripts": {
+    "dev": "pnpm --filter web dev",
+    "dev:stack": "powershell -ExecutionPolicy Bypass -File ./deploy/scripts/local-dev.ps1",
+    "test:env:up": "powershell -ExecutionPolicy Bypass -File ./deploy/scripts/test-env-up.ps1",
+    "test:env:down": "powershell -ExecutionPolicy Bypass -File ./deploy/scripts/test-env-down.ps1",
+    "build": "pnpm --filter web build",
+    "lint": "pnpm --filter web lint",
+    "test": "pnpm --filter web test"
+  }
+}

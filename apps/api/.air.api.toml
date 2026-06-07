@@ -1,0 +1,21 @@
+root = "."
+tmp_dir = "tmp/api"
+
+[build]
+cmd = "go build -o ./tmp/api/server ./cmd/api"
+entrypoint = ["./tmp/api/server"]
+delay = 300
+exclude_dir = ["tmp"]
+include_ext = ["go", "sql"]
+kill_delay = "500ms"
+poll = true
+poll_interval = 500
+send_interrupt = true
+stop_on_error = true
+
+[log]
+time = true
+
+[screen]
+clear_on_rebuild = false
+keep_scroll = true

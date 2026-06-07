@@ -1,0 +1,38 @@
+services:
+  api:
+    image: saas-api-dev:local
+    build:
+      context: .
+      dockerfile: apps/api/dev.Dockerfile
+      args:
+        GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
+    working_dir: /workspace/apps/api
+    command: ["air", "-c", ".air.api.toml"]
+    environment:
+      APP_URL: http://localhost:3000
+      MIGRATIONS_DIR: /workspace/db/migrations
+      GIN_MODE: debug
+    volumes:
+      - ./apps/api:/workspace/apps/api
+      - ./db:/workspace/db:ro
+      - go_modules:/go/pkg/mod
+      - go_build_cache:/root/.cache/go-build
+
+  worker:
+    image: saas-api-dev:local
+    build:
+      context: .
+      dockerfile: apps/api/dev.Dockerfile
+      args:
+        GOPROXY: ${GOPROXY:-https://proxy.golang.org,direct}
+    working_dir: /workspace/apps/api
+    command: ["air", "-c", ".air.worker.toml"]
+    volumes:
+      - ./apps/api:/workspace/apps/api
+      - go_modules:/go/pkg/mod
+      - go_build_cache:/root/.cache/go-build
+
+volumes:
+  go_modules:
+  go_build_cache:
+
