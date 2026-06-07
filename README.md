@@ -131,3 +131,7 @@ docker run --rm -e GOPROXY=https://proxy.golang.org,direct `
 - [详细技术栈选用方案](docs/technology-stack.zh-CN.md)
 - [开发与部署](docs/deployment.zh-CN.md)
 - [产品模式与安全切换](docs/product-modes.zh-CN.md)
+
+## 许可证
+
+本项目采用 [MIT 许可证](LICENSE)，允许个人及商业使用、修改和分发。

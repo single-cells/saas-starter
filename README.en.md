@@ -60,3 +60,8 @@ restarts the application.
 - Set `APP_URL`, `APP_DOMAIN`, `NEXT_PUBLIC_API_URL`, and `COOKIE_SECURE=true`.
 - Configure Resend to deliver invitations and password reset links.
 - Keep PostgreSQL, Redis, and MinIO private; expose only Caddy and SSH.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE), permitting personal
+and commercial use, modification, and distribution.
